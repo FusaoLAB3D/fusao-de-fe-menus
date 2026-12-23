@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasco — Guilhermina</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#C8102E;--ink:#111;--muted:#5C5C5C;--line:#E2E2E2;--bg:#F4F4F4}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#1a1a1a}
+  body{font-family:'Archivo Narrow',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+  .app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column}
+  .wide{font-family:Archivo,'Archivo Narrow',sans-serif;font-stretch:125%;font-weight:800;letter-spacing:.01em}
+  header.bar{position:sticky;top:0;z-index:5;height:54px;background:#111;border-bottom:3px solid var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 16px}
+  .bar .brand{font-size:18px}
+  [hidden]{display:none !important}
+  .bar .tag{font-size:12px;font-weight:600;letter-spacing:.08em;opacity:.92}
+  .back{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 0;background:none;border:0;color:#fff;font:600 16px 'Archivo Narrow',sans-serif;cursor:pointer}
+  .hero{background:linear-gradient(150deg,#111 0 38%,#F2F2F2 38% 58%,#111 58%);padding:18px 16px}
+  .hero .card{background:rgba(17,17,17,.88);border-radius:14px;padding:16px;display:flex;align-items:center;gap:16px;color:#fff}
+  .escudo{width:100px;height:116px;flex:none;border-radius:12px;border:1.5px dashed #6B6B6B;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:11px;line-height:1.3;color:#BDBDBD}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.12em;color:#FF5A6E}
+  .hero h1{margin:4px 0 6px;font-size:24px;line-height:1.05}
+  .hero p{margin:0;font-size:14px;color:#CFCFCF}
+  main{flex:1;padding:14px 16px 20px;display:flex;flex-direction:column;gap:10px}
+  .btn-main{display:flex;align-items:center;gap:14px;min-height:70px;padding:0 18px;border:0;border-left:6px solid var(--red);border-radius:12px;background:#111;color:#fff;text-align:left;cursor:pointer;width:100%;text-decoration:none}
+  .btn-main b{display:block;font-size:18px}
+  .btn-main small{display:block;font-size:13px;color:#D6D6D6}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:94px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;text-decoration:none;font:inherit}
+  .tile b{font-size:17px}
+  .tile small{font-size:13px;color:var(--muted)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 18px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;font-weight:600}
+  .row.dark{background:#111;border-color:#111;color:#fff}
+  .row.red{background:var(--red);border-color:var(--red);color:#fff}
+  .row .sub{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+  .row.dark .sub{color:#BDBDBD}
+  .row .ico{display:flex;align-items:center;gap:14px}
+  h2{margin:4px 0 6px;font-size:26px}
+  .stat{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:2px}
+  .stat.dark{background:#111;color:#fff}
+  .stat .n{font-size:38px;line-height:1;color:#FF5A5A}
+  .stat b{font-size:16px}.stat small{font-size:13px;color:#CFCFCF}
+  .line{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:14px}
+  .line .n{font-size:30px;color:var(--red);min-width:46px}
+  .line b{display:block;font-size:16px}.line small{font-size:13px;color:var(--muted)}
+  .match{background:#111;color:#fff;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px}
+  .match .teams{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .tl{display:flex;gap:14px;padding:4px 0 12px}
+  .tl .y{font-size:17px;color:var(--red);min-width:54px}
+  .tl p{margin:0;font-size:15px;line-height:1.45}
+  .note{font-size:12px;color:var(--muted);margin:2px 0 0}
+  footer{background:#E9E9E9;padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px}
+  footer .src{font-size:12px;line-height:1.45;color:#4A4A4A;margin:0}
+  footer .end{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  footer .by{font-size:12px;color:#4A4A4A}
+  .pill{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:#111;color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+  .title-card{background:#111;color:#fff;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+  .title-card .comp{font-size:13px;font-weight:700;letter-spacing:.1em;color:#FF5A6E}
+  .title-card .yr{font-size:40px;line-height:1}
+  .game{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+  .game .tag2{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--red)}
+  .game .score{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;font-size:14px;line-height:1.15}
+  .game .score{align-items:center}
+  .game .score .n{font-size:24px;white-space:nowrap;flex:none}
+  .game .score>span{overflow-wrap:normal;word-break:normal;hyphens:none}
+  .game .pen{align-self:center;font-size:13px;font-weight:700;background:#111;color:#fff;border-radius:10px;padding:3px 10px}
+  .game .meta{font-size:13px;color:var(--muted)}
+  .game .gols{font-size:14px}
+  .resumo{font-size:15px;line-height:1.5;margin:4px 0}
+  .ficha{font-size:13px;line-height:1.5;color:#333;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .msg{background:#111;color:#fff;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .tm{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;min-width:0;text-align:center}
+  .tn{font:700 15px 'Archivo Narrow',sans-serif;line-height:1.15;text-transform:uppercase;letter-spacing:.02em}
+  .tm .sg{display:inline-block;min-width:46px;padding:4px 8px;border-radius:6px;background:var(--ink);color:#fff;font:800 13px 'Archivo',sans-serif;letter-spacing:.12em;text-align:center}
+  .tm .tn{color:var(--ink)}
+  .tm.fla .sg{background:#111;box-shadow:inset 0 -3px 0 var(--red)}
+  .tm.fla .tn{color:#111}
+  .match .tn{color:#fff}
+  .today{background:#111;color:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;text-decoration:none}
+  .today .k{font-size:12px;font-weight:700;letter-spacing:.1em;color:#FF5A6E}
+  .today b{font-size:17px;line-height:1.25}.today small{font-size:13px;color:#CFCFCF;line-height:1.35}
+  .card2{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+  .card2 .k{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--red)}
+  .card2 p{margin:0;font-size:15px;line-height:1.45}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .chip{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:16px;padding:5px 10px;text-decoration:none;color:var(--ink);background:#F7F7F7}
+  .yrin{display:flex;gap:8px}.yrin input{flex:1;min-width:0;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:600 18px 'Archivo Narrow',sans-serif}
+  .yrin button,.qbtn{height:48px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 16px 'Archivo Narrow',sans-serif;padding:0 18px;cursor:pointer}
+  .opt{display:block;width:100%;text-align:left;min-height:48px;margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:#fff;font:600 16px 'Archivo Narrow',sans-serif;padding:10px 14px;cursor:pointer;color:var(--ink)}
+  .opt.ok{background:#E7F6EC;border-color:#2E9E57}.opt.no{background:#FDECEC;border-color:#D70000}
+  .rec{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .rec .n{font-size:26px;color:var(--red);line-height:1.1}.rec p{margin:0;font-size:15px;line-height:1.4}
+  .wp{width:100%;max-width:260px;border-radius:18px;align-self:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .soon{border:1.5px dashed #6B6B6B;border-radius:12px;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:18px;color:#D6D6D6}
+  .view{display:none}.view.on{display:flex;flex-direction:column;gap:10px}
+  a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <button class="back" id="back" type="button" aria-label="Voltar ao menu" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Menu
+    </button>
+    <span class="brand wide" id="brand">VASCO</span>
+    <span class="tag">O SENTIMENTO NÃO PARA</span>
+  </header>
+
+  <!-- MENU -->
+  <section class="view on" id="v-menu" aria-label="Menu">
+    <div class="hero">
+      <div class="card">
+        <div class="escudo" style="border:0;padding:0;background:#000 url(img/escudo.jpg) center/cover" role="img" aria-label="O escudo impresso em 3D"></div>
+        <div>
+          <div class="kicker" id="ded">DESDE 1898</div>
+          <h1 class="wide" id="anos">128 ANOS DE HISTÓRIA</h1>
+          <p>Tem uma mensagem para você logo abaixo.</p>
+        </div>
+      </div>
+    </div>
+    <main>
+      <a class="btn-main" href="#mensagem">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10v4M12 8v8M15 10v4"/></svg>
+        <span><b class="wide">MENSAGEM PARA VOCÊ</b><small>Toque para abrir</small></span>
+      </a>
+      <a class="row dark" href="#hino">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF5A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        <span>Ouvir o hino<span class="sub">E os cantos da torcida</span></span></span><span aria-hidden="true">›</span>
+      </a>
+      <a class="today" href="#historia" id="hoje"></a>
+      <div class="grid">
+        <a class="tile" href="#trofeus">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+          <b>Sala de troféus</b><small>Primeiro campeão da América</small>
+        </a>
+        <a class="tile" href="#ano">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M12 13v4M10 15h4"/></svg>
+          <b>O seu ano</b><small>O que o Vasco ganhou</small>
+        </a>
+        <a class="tile" href="#idolos">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>
+          <b>Ídolos</b><small>De Barbosa a Romário</small>
+        </a>
+        <a class="tile" href="#quiz">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01"/></svg>
+          <b>Quiz vascaíno</b><small>10 perguntas</small>
+        </a>
+        <a class="tile" href="#historia">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <b>História e recordes</b><small>De 1898 até hoje</small>
+        </a>
+        <a class="tile" href="#redes">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+          <b>Links oficiais</b><small>Redes, sócio, loja</small>
+        </a>
+      </div>
+      <a class="row" href="#papel">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>
+        <span>Papel de parede<span class="sub">Preto, branco e a cruz, para o celular</span></span></span><span aria-hidden="true">›</span>
+      </a>
+    </main>
+  </section>
+
+  <!-- MENSAGEM: pagina SO da Guilhermina. O audio entra em P.audio -->
+  <section class="view" id="v-mensagem" aria-label="Mensagem para você">
+    <main>
+      <h2 class="wide">MENSAGEM PARA VOCÊ</h2>
+      <div class="msg" id="msgaudio" style="align-items:center;text-align:center">
+        <span class="kicker" style="align-self:flex-start">PARA GUILHERMINA</span>
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10v4M12 8v8M15 10v4"/></svg>
+        <b style="font-size:18px" id="msgtit">Sua mensagem está chegando</b>
+        <div id="msgplayer" style="width:100%"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- HINO -->
+  <section class="view" id="v-hino" aria-label="Hino">
+    <main>
+      <h2 class="wide">HINO</h2>
+      <a class="row dark" href="https://open.spotify.com/search/hino%20do%20vasco" target="_blank" rel="noopener">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1ED760" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 9.5c3.5-1 7-.6 10 1M7.5 12.5c3-.8 6-.4 8.5.8M8 15.3c2.4-.6 4.6-.3 6.6.6"/></svg>
+        <span>Ouvir no Spotify<span class="sub">Hino do Vasco</span></span></span>
+      </a>
+      <a class="row" href="https://www.youtube.com/results?search_query=hino+oficial+do+vasco+da+gama" target="_blank" rel="noopener"><span>Vídeo do hino<span class="sub">YouTube</span></span><span aria-hidden="true">↗</span></a>
+      <a class="row" href="https://music.apple.com/br/search?term=hino%20do%20vasco" target="_blank" rel="noopener"><span>Apple Music<span class="sub">Hino do Vasco</span></span><span aria-hidden="true">↗</span></a>
+      <a class="row" href="https://www.deezer.com/search/hino%20do%20vasco" target="_blank" rel="noopener"><span>Deezer<span class="sub">Hino do Vasco</span></span><span aria-hidden="true">↗</span></a>
+      <p class="kicker" style="color:var(--red);margin:12px 0 0">CANTOS DA TORCIDA</p>
+      <a class="row dark" href="https://www.youtube.com/results?search_query=torcida+do+vasco+cantando+s%C3%A3o+janu%C3%A1rio" target="_blank" rel="noopener"><span>Torcida cantando em São Januário<span class="sub">vídeos no YouTube</span></span><span aria-hidden="true">↗</span></a>
+      <a class="row" href="https://open.spotify.com/search/torcida%20do%20vasco" target="_blank" rel="noopener"><span>Músicas da torcida<span class="sub">Spotify</span></span><span aria-hidden="true">↗</span></a>
+    </main>
+  </section>
+
+  <!-- TROFEUS -->
+  <section class="view" id="v-trofeus" aria-label="Sala de troféus">
+    <main>
+      <h2 class="wide">SALA DE TROFÉUS</h2>
+      <p class="note" style="margin-top:-4px">Toque numa conquista para ver como foi.</p>
+      <div class="grid">
+        <a class="stat dark" href="#lib-1998" style="text-decoration:none"><span class="n wide">1</span><b>Libertadores</b><small>1998 ›</small></a>
+        <a class="stat dark" href="#libertadores" style="text-decoration:none"><span class="n wide">3</span><b>Na América</b><small>1948 · 1998 · 2000 ›</small></a>
+      </div>
+      <a class="line" href="#brasileiros" style="text-decoration:none;color:inherit"><span class="n wide">4</span><span><b>Brasileiros</b><small>1974 · 1989 · 1997 · 2000 ›</small></span></a>
+      <a class="line" href="#copas" style="text-decoration:none;color:inherit"><span class="n wide">1</span><span><b>Copa do Brasil</b><small>2011 ›</small></span></a>
+      <a class="line" href="#cariocas" style="text-decoration:none;color:inherit"><span class="n wide">24</span><span><b>Cariocas</b><small>Seis invictos · 1923 a 2016 ›</small></span></a>
+      <a class="line" href="#outros" style="text-decoration:none;color:inherit"><span class="n wide">3</span><span><b>Outros títulos</b><small>Torneio Rio-São Paulo · 1958 · 1966 · 1999 ›</small></span></a>
+      <p class="note">1948: o Campeonato Sul-Americano de Campeões, reconhecido pela Conmebol em 1996 como precursor da Libertadores.</p>
+    </main>
+  </section>
+
+  <!-- LIBERTADORES (lista) -->
+  <section class="view" id="v-libertadores" aria-label="Na América">
+    <main>
+      <h2 class="wide">NA AMÉRICA</h2>
+      <p class="note" style="margin-top:-4px">O primeiro clube campeão continental do mundo.</p>
+      <a class="row" href="#sul-1948"><span>1948 <span class="sub">Sul-Americano de Campeões · Santiago</span></span><span aria-hidden="true">›</span></a>
+      <a class="row" href="#lib-1998"><span>1998 <span class="sub">Libertadores · Barcelona 1 x 2 Vasco · Guayaquil</span></span><span aria-hidden="true">›</span></a>
+      <a class="row" href="#mercosul-2000"><span>2000 <span class="sub">Copa Mercosul · a Virada do Século</span></span><span aria-hidden="true">›</span></a>
+    </main>
+  </section>
+
+  <!-- LISTA GENERICA (preenchida pelo script) -->
+  <section class="view" id="v-lista" aria-label="Lista de títulos">
+    <main id="lista"></main>
+  </section>
+
+  <!-- DETALHE DE UM TITULO (preenchido pelo script) -->
+  <section class="view" id="v-detalhe" aria-label="Detalhe do título">
+    <main id="detalhe"></main>
+  </section>
+
+  <!-- O SEU ANO -->
+  <section class="view" id="v-ano" aria-label="O seu ano vascaíno">
+    <main>
+      <h2 class="wide">O SEU ANO</h2>
+      <p class="resumo" style="margin-top:-4px">Em que ano você nasceu? Veja o que o Vasco conquistou nele.</p>
+      <form class="yrin" id="yrform"><input id="yrinput" type="number" inputmode="numeric" min="1898" max="2026" placeholder="Ex.: 1998" aria-label="Ano de nascimento"><button type="submit">Ver</button></form>
+      <div id="yrout" style="display:flex;flex-direction:column;gap:10px"></div>
+    </main>
+  </section>
+
+  <!-- IDOLOS -->
+  <section class="view" id="v-idolos" aria-label="Ídolos">
+    <main id="idolos"></main>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="view" id="v-quiz" aria-label="Quiz vascaíno">
+    <main id="quiz"></main>
+  </section>
+
+  <!-- PAPEL DE PAREDE -->
+  <section class="view" id="v-papel" aria-label="Papel de parede">
+    <main>
+      <h2 class="wide">PAPEL DE PAREDE</h2>
+      <img class="wp" src="papel/vasco-papel-de-parede.png" alt="Papel de parede preto e branco com a cruz vermelha, VASCO e O SENTIMENTO NÃO PARA">
+      <div class="today"><span class="k">COMO SALVAR</span><b>Toque e segure na imagem</b><small>No iPhone, escolha "Salvar em Fotos". No Android, "Baixar imagem". Depois é só usar como papel de parede.</small></div>
+    </main>
+  </section>
+
+  <!-- HISTORIA -->
+  <section class="view" id="v-historia" aria-label="História e recordes">
+    <main>
+      <h2 class="wide">HISTÓRIA</h2>
+      <div class="tl"><span class="y wide">1898</span><p>21 de agosto: brasileiros e portugueses fundam o clube, na Rua da Saúde, no Centro do Rio, para a prática do remo.</p></div>
+      <div class="tl"><span class="y wide">1915</span><p>O clube cria a sua seção de futebol.</p></div>
+      <div class="tl"><span class="y wide">1923</span><p>Primeiro título carioca, com o time dos Camisas Negras, formado por jogadores negros e operários.</p></div>
+      <div class="tl"><span class="y wide">1924</span><p>7 de abril: a Resposta Histórica. O Vasco recusa excluir os seus jogadores negros e operários para entrar na nova liga e vira símbolo da luta contra o racismo no futebol.</p></div>
+      <div class="tl"><span class="y wide">1927</span><p>21 de abril: inauguração de São Januário, erguido com dinheiro da torcida. Era o maior estádio das Américas até 1930.</p></div>
+      <div class="tl"><span class="y wide">1948</span><p>Primeiro campeão continental de clubes do mundo, no Chile.</p></div>
+      <div class="tl"><span class="y wide">1974</span><p>Primeiro clube do Rio campeão brasileiro.</p></div>
+      <div class="tl"><span class="y wide">1998</span><p>No centenário, campeão da Libertadores.</p></div>
+      <div class="tl"><span class="y wide">2000</span><p>A Virada do Século na Mercosul e o tetra brasileiro.</p></div>
+      <div class="tl"><span class="y wide">2016</span><p>24º título carioca, invicto.</p></div>
+      <h2 class="wide" style="margin-top:14px">RECORDES</h2>
+      <div class="rec"><span class="n wide">708 gols</span><p>de Roberto Dinamite pelo Vasco, em 1.110 jogos.</p></div>
+      <div class="rec"><span class="n wide">190 gols</span><p>de Dinamite no Campeonato Brasileiro: o maior artilheiro da história da competição.</p></div>
+      <div class="rec"><span class="n wide">184 gols</span><p>de Dinamite em São Januário, o maior artilheiro do estádio.</p></div>
+      <div class="rec"><span class="n wide">1948</span><p>O primeiro clube campeão continental de futebol do mundo.</p></div>
+      <div class="rec"><span class="n wide">6</span><p>títulos cariocas invictos.</p></div>
+      <p class="note">Dados conferidos no site do clube e na imprensa esportiva, nov/2026.</p>
+    </main>
+  </section>
+
+  <!-- LINKS OFICIAIS -->
+  <section class="view" id="v-redes" aria-label="Links oficiais">
+    <main>
+      <h2 class="wide">LINKS OFICIAIS</h2>
+      <a class="row dark" href="https://www.vasco.com.br" target="_blank" rel="noopener"><span>Site oficial<span class="sub">vasco.com.br · jogos e notícias</span></span><span aria-hidden="true">↗</span></a>
+      <a class="row" href="https://sociogigante.com" target="_blank" rel="noopener"><span>Seja Sócio Gigante<span class="sub">sociogigante.com</span></span><span aria-hidden="true">↗</span></a>
+      <a class="row" href="https://vasco.eleventickets.com" target="_blank" rel="noopener"><span>Ingressos<span class="sub">venda oficial ao público</span></span><span aria-hidden="true">↗</span></a>
+      <p class="kicker" style="color:var(--red);margin:10px 0 0">REDES</p>
+      <a class="row" href="https://www.instagram.com/vascodagama/" target="_blank" rel="noopener"><span>Instagram<span class="sub">@vascodagama</span></span><span aria-hidden="true">↗</span></a>
+      <a class="row" href="https://x.com/VascodaGama" target="_blank" rel="noopener"><span>X<span class="sub">@VascodaGama</span></span><span aria-hidden="true">↗</span></a>
+      <a class="row" href="https://www.youtube.com/results?search_query=vasco+tv+oficial" target="_blank" rel="noopener"><span>YouTube<span class="sub">vídeos do clube</span></span><span aria-hidden="true">↗</span></a>
+    </main>
+  </section>
+
+  <footer>
+    <p class="src">Informações conferidas no site oficial do clube (vasco.com.br) e na imprensa esportiva, em nov/2026. Página de torcedor, sem vínculo oficial com o clube.</p>
+    <div class="end">
+      <span><span class="by">Escudo feito por</span><br><span class="wide" style="font-size:14px">FUSÃO LAB 3D</span></span>
+      <a class="pill" href="https://fusaolab3d.com.br" target="_blank" rel="noopener">Quero o meu</a>
+    </div>
+  </footer>
+</div>
+<script>
+(function(){
+  function G(tag,a,ga,b,gb,meta,gols,s){return {tag:tag,a:a,ga:ga,b:b,gb:gb,meta:meta,gols:gols||'',s:s||''};}
+  var T={
+    /* ---------- AMÉRICA ---------- */
+    "sul-1948":{comp:"CAMPEONATO SUL-AMERICANO DE CAMPEÕES",ano:"1948",parent:"libertadores",
+      resumo:"O primeiro campeonato continental de clubes do mundo, disputado em Santiago do Chile em pontos corridos, com os campeões de sete países. O Expresso da Vitória chegou ao último jogo com quatro vitórias e um empate e só precisava não perder para o River Plate, a La Máquina de Di Stéfano. Empatou sem gols e foi campeão invicto. Em 1996, a Conmebol reconheceu o torneio como precursor da Libertadores.",
+      jogos:[G("ÚLTIMO JOGO · JOGO DO TÍTULO","Vasco",0,"River Plate",0,"14/03/1948 · Estádio Nacional, Santiago (Chile) · 52 mil pessoas","")],
+      ficha:"Vasco: Barbosa; Augusto e Wilson (Rafagnelli); Ely, Danilo e Jorge; Djalma, Maneca (Lelé), Friaça (Dimas), Ismael e Chico. Técnico: Flávio Costa."},
+    "lib-1998":{comp:"COPA LIBERTADORES",ano:"1998",parent:"libertadores",vice:"Barcelona (Equador)",
+      resumo:"No ano do centenário, o Vasco passou por Cruzeiro, Grêmio e River Plate, todos ex-campeões da América, e decidiu com o Barcelona de Guayaquil. Venceu os dois jogos, com gols de Luizão e Donizete em cada um, e levantou a taça em Guayaquil cinco dias depois de completar 100 anos.",
+      jogos:[G("FINAL · JOGO DE IDA","Vasco",2,"Barcelona",0,"12/08/1998 · São Januário, Rio de Janeiro","Donizete 7', Luizão 35'"),
+        G("FINAL · JOGO DE VOLTA","Barcelona",1,"Vasco",2,"26/08/1998 · Monumental Isidro Romero Carbo, Guayaquil (Equador)","Luizão 24', Donizete 46' · De Ávila (Barcelona)")],
+      ficha:"Vasco na volta: Carlos Germano; Vágner, Odvan, Mauro Galvão e Felipe; Luisinho (Vítor), Nasa, Juninho Pernambucano e Pedrinho (Ramon); Donizete e Luizão (Alex). Técnico: Antônio Lopes."},
+    "mercosul-2000":{comp:"COPA MERCOSUL",ano:"2000",parent:"libertadores",vice:"Palmeiras",
+      resumo:"A Virada do Século. Depois de uma vitória para cada lado, o título foi para um terceiro jogo no Parque Antártica. O Palmeiras fez 3 a 0 no primeiro tempo e o Vasco ainda perdeu Júnior Baiano, expulso. No segundo tempo, com um a menos, Romário fez três gols e Juninho Paulista um: 4 a 3.",
+      jogos:[G("FINAL · 1º JOGO","Vasco",2,"Palmeiras",0,"06/12/2000 · São Januário, Rio de Janeiro","Juninho Pernambucano, Romário"),
+        G("FINAL · 2º JOGO","Palmeiras",1,"Vasco",0,"12/12/2000 · Parque Antártica, São Paulo","Neném (Palmeiras)"),
+        G("FINAL · 3º JOGO","Palmeiras",3,"Vasco",4,"20/12/2000 · Parque Antártica, São Paulo","Romário (3, dois de pênalti), Juninho Paulista · Arce, Magrão e Tuta (Palmeiras)")],
+      ficha:"Vasco no 3º jogo: Hélton; Clébson, Odvan, Júnior Baiano e Jorginho Paulista; Nasa (Viola), Jorginho (Paulo Miranda), Juninho Pernambucano e Juninho Paulista; Romário e Euller (Mauro Galvão). Técnico: Joel Santana."},
+    /* ---------- BRASILEIROS ---------- */
+    "br-1974":{comp:"CAMPEONATO BRASILEIRO",ano:"1974",parent:"brasileiros",vice:"Cruzeiro",
+      resumo:"O primeiro título brasileiro e o primeiro de um clube do Rio. Vasco e Cruzeiro terminaram o quadrangular final empatados em pontos e fizeram um jogo extra no Maracanã lotado. Ademir abriu o placar, Nelinho empatou e Jorginho Carvoeiro fez o gol do título. Roberto Dinamite, aos 20 anos, foi o artilheiro do campeonato.",
+      jogos:[G("JOGO EXTRA · JOGO DO TÍTULO","Vasco",2,"Cruzeiro",1,"01/08/1974 · Maracanã, Rio de Janeiro · 112.993 pagantes","Ademir 14', Jorginho Carvoeiro · Nelinho (Cruzeiro)")],
+      ficha:"Vasco: Andrada; Fidélis, Miguel, Moisés e Alfinete; Alcir, Zanata e Ademir; Jorginho Carvoeiro, Roberto Dinamite e Luís Carlos. Técnico: Mário Travaglini."},
+    "br-1989":{comp:"CAMPEONATO BRASILEIRO",ano:"1989",parent:"brasileiros",vice:"São Paulo",
+      resumo:"O bicampeonato da Selevascão de Bebeto e Bismarck. A vitória no Morumbi no primeiro jogo da final bastou: não foi preciso o segundo. O gol foi de Sorato, no começo do segundo tempo.",
+      jogos:[G("FINAL · JOGO DO TÍTULO","São Paulo",0,"Vasco",1,"16/12/1989 · Morumbi, São Paulo","Sorato 5' do 2º tempo")],
+      ficha:"Vasco: Acácio; Luís Carlos Winck, Marco Aurélio, Quiñónez e Mazinho; Zé do Carmo, Boiadeiro e Bismarck; Bebeto, Sorato e William. Técnico: Nelsinho Rosa."},
+    "br-1997":{comp:"CAMPEONATO BRASILEIRO",ano:"1997",parent:"brasileiros",vice:"Palmeiras",
+      resumo:"O tri, com Edmundo artilheiro do campeonato, com 29 gols, seis deles num só jogo contra o União São João. Na final, dois empates sem gols com o Palmeiras: pela melhor campanha, o título ficou com o Vasco, diante de mais de 90 mil pessoas no Maracanã.",
+      jogos:[G("FINAL · JOGO DE IDA","Palmeiras",0,"Vasco",0,"",""),
+        G("FINAL · JOGO DE VOLTA","Vasco",0,"Palmeiras",0,"21/12/1997 · Maracanã, Rio de Janeiro · 89.200 pagantes","")],
+      ficha:"Vasco na volta: Carlos Germano; Válber, Odvan, Mauro Galvão e Felipe; Luisinho, Nasa, Juninho Pernambucano (Pedrinho) e Ramon (Alex); Edmundo e Evair (Nélson). Técnico: Antônio Lopes."},
+    "br-2000":{comp:"CAMPEONATO BRASILEIRO · COPA JOÃO HAVELANGE",ano:"2000",parent:"brasileiros",vice:"São Caetano",
+      resumo:"O tetra. O segundo jogo da final, em 30/12/2000 em São Januário, foi suspenso depois da queda de um alambrado e anulado. A decisão foi remarcada para o Maracanã em janeiro de 2001, e o Vasco de Romário venceu por 3 a 1.",
+      jogos:[G("FINAL · JOGO DE IDA","São Caetano",1,"Vasco",1,"27/12/2000 · Parque Antártica, São Paulo","Romário · César (São Caetano)"),
+        G("FINAL · JOGO DE VOLTA","Vasco",3,"São Caetano",1,"18/01/2001 · Maracanã, Rio de Janeiro","Juninho Pernambucano, Jorginho Paulista e Romário · Adãozinho (São Caetano)")],
+      ficha:"Vasco na volta: Hélton; Clébson, Odvan, Júnior Baiano e Jorginho Paulista; Nasa, Jorginho (Henrique), Juninho Pernambucano (Paulo Miranda) e Juninho Paulista (Pedrinho); Euller e Romário. Técnico: Joel Santana."},
+    /* ---------- COPA DO BRASIL ---------- */
+    "cb-2011":{comp:"COPA DO BRASIL",ano:"2011",parent:"copas",vice:"Coritiba",
+      resumo:"O título inédito. Alecsandro, artilheiro da Copa do Brasil com cinco gols, marcou nos dois jogos da final. O Vasco perdeu a volta por 3 a 2 em Curitiba, mas os dois gols fora de casa deram a taça.",
+      jogos:[G("FINAL · JOGO DE IDA","Vasco",1,"Coritiba",0,"01/06/2011 · São Januário, Rio de Janeiro","Alecsandro"),
+        G("FINAL · JOGO DE VOLTA","Coritiba",3,"Vasco",2,"08/06/2011 · Couto Pereira, Curitiba","Alecsandro 12', Éder Luís · Bill, Davi e Willian (Coritiba)")],
+      ficha:"Vasco na volta: Fernando Prass; Allan, Dedé, Anderson Martins e Ramon; Rômulo, Eduardo Costa, Felipe (Jumar) e Diego Souza (Bernardo); Éder Luís e Alecsandro. Técnico: Ricardo Gomes."},
+    /* ---------- RIO-SÃO PAULO ---------- */
+    "riosp-1958":{comp:"TORNEIO RIO-SÃO PAULO",ano:"1958",parent:"outros",vice:"Flamengo",
+      resumo:"O primeiro Rio-São Paulo, depois de quatro vices (1950, 1952, 1953 e 1957). O título veio com goleada sobre a Portuguesa no Pacaembu: três gols de Almir e dois de Vavá. No gol, Barbosa, o veterano do torneio.",
+      jogos:[G("ÚLTIMA RODADA · JOGO DO TÍTULO","Portuguesa",1,"Vasco",5,"06/04/1958 · Pacaembu, São Paulo","Vavá (2), Almir (3) · Ocimar (Portuguesa)")],
+      ficha:"Vasco: Barbosa; Dario (Ortunho), Bellini (Viana), Écio, Orlando (Barbosinha) e Coronel; Rubens, Sabará, Almir, Vavá e Pinga. Técnico: Gradim."},
+    "riosp-1966":{semNota:true,comp:"TORNEIO RIO-SÃO PAULO",ano:"1966",parent:"outros",
+      resumo:"Título dividido entre quatro clubes: Vasco, Botafogo, Corinthians e Santos. O técnico era Zezé Moreira.",jogos:[]},
+    "riosp-1999":{comp:"TORNEIO RIO-SÃO PAULO",ano:"1999",parent:"outros",vice:"Santos",
+      resumo:"Final contra o Santos: 3 a 1 no Maracanã e 2 a 1 no Morumbi, a terceira vitória do Vasco sobre o Santos no torneio.",
+      jogos:[G("FINAL · JOGO DE IDA","Vasco",3,"Santos",1,"Maracanã, Rio de Janeiro","Mauro Galvão, Juninho Pernambucano e Zezinho · Alessandro (Santos)"),
+        G("FINAL · JOGO DE VOLTA","Santos",1,"Vasco",2,"03/03/1999 · Morumbi, São Paulo · 32.495 pessoas","Zé Maria, Juninho Pernambucano · Alessandro (Santos)")],
+      ficha:"Vasco na volta: Carlos Germano; Zé Maria, Odvan, Mauro Galvão e Felipe; Nasa, Paulo Miranda, Juninho Pernambucano (Henrique) e Ramon; Donizete (Vágner) e Luizão (Zezinho). Técnico: Antônio Lopes."},
+    /* ---------- CARIOCAS ---------- */
+    "car-1923":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1923",parent:"cariocas",resumo:"O primeiro título carioca, com o time dos Camisas Negras, formado por jogadores negros e operários.",jogos:[]},
+    "car-1924":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1924",parent:"cariocas",resumo:"Bicampeão e invicto, o primeiro título carioca invicto. É o ano da Resposta Histórica: o Vasco recusou excluir os seus jogadores negros e operários para entrar na nova liga dos clubes da elite e foi campeão na liga em que tinha ficado.",jogos:[]},
+    "car-1929":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1929",parent:"cariocas",resumo:"O terceiro título carioca, dois anos depois da inauguração de São Januário.",jogos:[]},
+    "car-1934":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1934",parent:"cariocas",resumo:"O quarto título carioca.",jogos:[]},
+    "car-1936":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1936",parent:"cariocas",resumo:"Campeão num ano em que o futebol do Rio estava dividido em duas ligas.",jogos:[]},
+    "car-1945":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1945",parent:"cariocas",resumo:"O segundo título invicto, que acabou com o maior jejum do clube até então, desde 1936.",jogos:[]},
+    "car-1947":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1947",parent:"cariocas",resumo:"O terceiro título invicto, com o Expresso da Vitória. Foi como campeão carioca de 1947 que o Vasco jogou o Sul-Americano de 1948.",jogos:[]},
+    "car-1949":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1949",parent:"cariocas",resumo:"O quarto título invicto.",jogos:[]},
+    "car-1950":{comp:"CAMPEONATO CARIOCA",ano:"1950",parent:"cariocas",resumo:"O primeiro campeão carioca da era do Maracanã. O título só foi decidido em janeiro de 1951. Oito jogadores do Vasco e o técnico Flávio Costa tinham estado na seleção da Copa de 1950.",
+      jogos:[G("JOGO DO TÍTULO","Vasco",2,"America",1,"28/01/1951 · Maracanã, Rio de Janeiro","")]},
+    "car-1952":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1952",parent:"cariocas",resumo:"O quinto título carioca em oito anos: 1945, 1947, 1949, 1950 e 1952.",jogos:[]},
+    "car-1956":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1956",parent:"cariocas",resumo:"O 11º título carioca.",jogos:[]},
+    "car-1958":{comp:"CAMPEONATO CARIOCA",ano:"1958",parent:"cariocas",vice:"Flamengo",resumo:"O Super-Super. Vasco, Flamengo e Botafogo terminaram empatados e fizeram um supercampeonato, que terminou empatado de novo. Foi preciso um segundo triangular, o Super-Super. O Vasco ganhou do Botafogo por 2 a 1 e chegou ao último jogo contra o Flamengo precisando só do empate, diante de 130.832 pessoas. Roberto Pinto abriu o placar, Babá empatou, e o capitão Bellini levantou a taça. No mesmo ano, o Vasco ganhou o seu primeiro Rio-São Paulo.",
+      jogos:[G("SUPER-SUPER · 1º JOGO","Vasco",2,"Botafogo",1,"10/01/1959 · Maracanã, Rio de Janeiro","Pinga (2)"),G("SUPER-SUPER · JOGO DO TÍTULO","Vasco",1,"Flamengo",1,"17/01/1959 · Maracanã, Rio de Janeiro · 130.832 pessoas","Roberto Pinto 13' do 2º tempo · Babá (Flamengo)")],
+      ficha:"Vasco: Miguel; Paulinho, Bellini, Orlando e Coronel; Écio e Valdemar; Sabará, Almir, Roberto Pinto e Pinga. Técnico: Gradim."},
+    "car-1970":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1970",parent:"cariocas",resumo:"O fim de 12 anos sem o Carioca.",jogos:[]},
+    "car-1977":{comp:"CAMPEONATO CARIOCA",ano:"1977",parent:"cariocas",vice:"Flamengo",resumo:"O Vasco já tinha o primeiro turno, e o jogo extra contra o Flamengo valia o segundo turno e o título, diante de 152.059 pessoas. Zero a zero no tempo normal e na prorrogação. Nos pênaltis, Mazaropi defendeu a cobrança de Tita, e Roberto Dinamite bateu o último: 5 a 4. O primeiro dos cinco Cariocas de Dinamite.",
+      jogos:[G("JOGO EXTRA · JOGO DO TÍTULO","Vasco",0,"Flamengo",0,"28/09/1977 · Maracanã, Rio de Janeiro · 152.059 pessoas","Pênaltis: Paulinho, Orlando, Dirceu, Zandonaide e Roberto Dinamite marcaram; Mazaropi defendeu o de Tita","(5) x (4)")],
+      ficha:"Vasco: Mazaropi; Orlando, Abel, Geraldo e Marco Antônio; Zé Mário, Zanata (Helinho) e Dirceu; Wilsinho (Zandonaide), Roberto Dinamite e Paulinho. Técnico: Orlando Fantoni."},
+    "car-1982":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1982",parent:"cariocas",resumo:"O segundo título carioca de Roberto Dinamite.",jogos:[]},
+    "car-1987":{comp:"CAMPEONATO CARIOCA",ano:"1987",parent:"cariocas",vice:"Flamengo",resumo:"Vasco e Flamengo empataram por 0 a 0 nos três turnos e decidiram no triangular final, diante de 114.628 pessoas. O gol do título foi de Tita, revelado pelo Flamengo, contra o time de Zico, Renato Gaúcho e Bebeto. No ataque do Vasco, Roberto Dinamite e o jovem Romário, artilheiro do campeonato com 16 gols.",
+      jogos:[G("TRIANGULAR FINAL · JOGO DO TÍTULO","Vasco",1,"Flamengo",0,"09/08/1987 · Maracanã, Rio de Janeiro · 114.628 pessoas","Tita 42' do 1º tempo")],
+      ficha:"Vasco: Acácio; Paulo Roberto, Donato, Fernando e Mazinho; Henrique, Luís Carlos (Vivinho) e Geovani; Tita, Roberto Dinamite e Romário. Técnico: Sebastião Lazaroni."},
+    "car-1988":{comp:"CAMPEONATO CARIOCA",ano:"1988",parent:"cariocas",vice:"Flamengo",resumo:"O gol de Cocada. O Vasco ganhou a ida por 2 a 1 e jogava pelo empate. Aos 43 do segundo tempo, Lazaroni chamou o lateral Cocada no lugar de Vivinho. Ele fez o gol aos 44, tirou a camisa para comemorar e foi expulso aos 45. Depois do apito final, Romário e Renato Gaúcho brigaram e houve confusão. No dia seguinte, Cocada distribuiu cocadas aos rivais. É até hoje a última final de Carioca vencida pelo Vasco contra o Flamengo. O campeonato já tinha tido polêmica na primeira rodada, quando as luzes do Maracanã se apagaram com o Flamengo vencendo e o Vasco saiu de campo.",
+      jogos:[G("FINAL · JOGO DE IDA","Vasco",2,"Flamengo",1,"",""),G("FINAL · JOGO DE VOLTA","Vasco",1,"Flamengo",0,"22/06/1988 · Maracanã, Rio de Janeiro · 31.816 pessoas","Cocada 44' do 2º tempo")],
+      ficha:"Vasco na volta: Acácio; Paulo Roberto, Donato, Fernando e Mazinho; Zé do Carmo, Geovani e Henrique; Vivinho (Cocada), Bismarck e Romário. Técnico: Sebastião Lazaroni."},
+    "car-1992":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1992",parent:"cariocas",resumo:"O quinto título invicto, o último de Roberto Dinamite e o começo do tri 1992–93–94. Também ganhou a Taça Guanabara.",jogos:[]},
+    "car-1993":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1993",parent:"cariocas",resumo:"Bicampeonato, a caminho do tri.",jogos:[]},
+    "car-1994":{comp:"CAMPEONATO CARIOCA",ano:"1994",parent:"cariocas",vice:"Fluminense",resumo:"O primeiro e único tricampeonato carioca do Vasco. A última rodada virou uma final: quem ganhasse Vasco x Fluminense seria campeão, e o empate dava o título ao Flamengo. Jardel, que tinha entrado no time no lugar de Dener, morto pouco antes num acidente, fez os dois gols. Ricardo Rocha levantou a taça.",
+      jogos:[G("ÚLTIMA RODADA · JOGO DO TÍTULO","Vasco",2,"Fluminense",0,"15/05/1994 · Maracanã, Rio de Janeiro · 79.230 pessoas","Jardel 6' do 1º tempo e 17' do 2º")]},
+    "car-1998":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"1998",parent:"cariocas",resumo:"No ano do centenário, o mesmo da Libertadores.",jogos:[]},
+    "car-2003":{semNota:true,comp:"CAMPEONATO CARIOCA",ano:"2003",parent:"cariocas",vice:"Fluminense",resumo:"O 22º título carioca, com final contra o Fluminense.",jogos:[]},
+    "car-2015":{comp:"CAMPEONATO CARIOCA",ano:"2015",parent:"cariocas",vice:"Botafogo",resumo:"O fim de 12 anos sem o Carioca, depois de vices em 2004 e 2014. Na semifinal, Gilberto fez de pênalti o gol que eliminou o Flamengo. Na ida da final, Rafael Silva saiu do banco e marcou aos 46 do segundo tempo. Na volta, Rafael Silva abriu o placar, o Botafogo empatou e Gilberto fez o gol do título nos acréscimos.",
+      jogos:[G("FINAL · JOGO DE IDA","Botafogo",0,"Vasco",1,"26/04/2015 · Maracanã, Rio de Janeiro","Rafael Silva 46' do 2º tempo"),G("FINAL · JOGO DE VOLTA","Botafogo",1,"Vasco",2,"03/05/2015 · Maracanã, Rio de Janeiro","Rafael Silva, Gilberto nos acréscimos · Diego Jardel (Botafogo)")]},
+    "car-2016":{comp:"CAMPEONATO CARIOCA",ano:"2016",parent:"cariocas",vice:"Botafogo",resumo:"Bicampeão e invicto, o sexto título carioca invicto da história. Jorge Henrique fez o gol da vitória na ida e Rafael Vaz o do empate que valeu a taça. Foi o 24º título carioca, o primeiro do técnico Jorginho.",
+      jogos:[G("FINAL · JOGO DE IDA","Botafogo",0,"Vasco",1,"Maracanã, Rio de Janeiro","Jorge Henrique"),G("FINAL · JOGO DE VOLTA","Vasco",1,"Botafogo",1,"Maracanã, Rio de Janeiro","Rafael Vaz · Leandrinho (Botafogo)")]}
+  };
+  var L={
+    brasileiros:{t:"BRASILEIROS",n:"Tetracampeão brasileiro. Toque no ano.",grupos:[{h:"",it:[
+      ["br-2000","2000","Vasco 3 x 1 São Caetano · Maracanã"],["br-1997","1997","Dois empates com o Palmeiras na final"],
+      ["br-1989","1989","São Paulo 0 x 1 Vasco · Morumbi"],["br-1974","1974","Vasco 2 x 1 Cruzeiro · jogo extra no Maracanã"]]}]},
+    copas:{t:"COPA DO BRASIL",n:"Campeão em 2011.",grupos:[{h:"",it:[["cb-2011","2011","Final contra o Coritiba · gols fora de casa"]]}]},
+    outros:{t:"OUTROS TÍTULOS",n:"Interestaduais, além dos títulos na América, dos Brasileiros e da Copa do Brasil.",grupos:[
+      {h:"TORNEIO RIO-SÃO PAULO",it:[["riosp-1999","1999","Final contra o Santos"],["riosp-1966","1966","Título dividido entre quatro clubes"],["riosp-1958","1958","Portuguesa 1 x 5 Vasco · Pacaembu"]]}]},
+    cariocas:{t:"CARIOCAS",n:"24 títulos, seis deles invictos. Toque no ano.",grupos:[]}
+  };
+  var anos=["2016","2015","2003","1998","1994","1993","1992","1988","1987","1982","1977","1970","1958","1956","1952","1950","1949","1947","1945","1936","1934","1929","1924","1923"];
+  var EMO={"1958":"Super-Super","1977":"Pênaltis contra o Flamengo","1987":"Gol de Tita","1988":"O gol de Cocada","1994":"O tri, com Jardel","2015":"Gol de Gilberto nos acréscimos"};
+  var INV={"1924":1,"1945":1,"1947":1,"1949":1,"1992":1,"2016":1};
+  var dec={};
+  anos.forEach(function(a){
+    var k="car-"+a, y=a, de=y.slice(0,3)+"0";
+    var sub = EMO[a] ? EMO[a] : (INV[a] ? "Invicto" : (T[k].vice ? "Vice: "+T[k].vice : ""));
+    if(!dec[de]){dec[de]=[];L.cariocas.grupos.push({h:"ANOS "+de,it:dec[de]});}
+    dec[de].push([k,y,sub]);
+  });
+
+  var views=["menu","mensagem","hino","trofeus","libertadores","ano","idolos","quiz","historia","redes","papel"];
+  var parentOf={mensagem:"menu",hino:"menu",trofeus:"menu",ano:"menu",idolos:"menu",quiz:"menu",historia:"menu",redes:"menu",papel:"menu",libertadores:"trofeus",brasileiros:"trofeus",copas:"trofeus",cariocas:"trofeus",outros:"trofeus"};
+  var back=document.getElementById("back"), brand=document.getElementById("brand"), det=document.getElementById("detalhe"), lista=document.getElementById("lista");
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function nw(t){return esc(t).replace(/([0-9A-Za-zÀ-ÿ]+(?:-[0-9A-Za-zÀ-ÿ]+)+)/g,'<span style="white-space:nowrap">$1</span>');}
+  var SG={"Vasco":"VAS","America":"AME","Barcelona":"BSC","Botafogo":"BOT","Coritiba":"CFC","Cruzeiro":"CRU","Palmeiras":"PAL","Portuguesa":"POR","River Plate":"RIV","Santos":"SAN","São Caetano":"SCA","São Paulo":"SAO"};
+  function sg(n){return SG[n]||n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z]/g,"").slice(0,3).toUpperCase();}
+  function team(n){var f=/^Vasco/.test(n);return '<span class="tm'+(f?' fla':'')+'"><span class="sg">'+esc(sg(n))+'</span><span class="tn">'+nw(n)+'</span></span>';}
+  function renderDet(k){
+    var d=T[k], h="";
+    h+='<div class="title-card"><span class="comp">'+esc(d.comp)+'</span><span class="yr wide">'+esc(d.ano)+'</span><span style="font-size:14px;color:#CFCFCF">Campeão'+(d.vice?' · vice: '+esc(d.vice):'')+'</span></div>';
+    h+='<p class="resumo">'+nw(d.resumo)+'</p>';
+    (d.jogos||[]).forEach(function(j){
+      var sc=j.ga+" x "+j.gb, pen='';
+      if(j.s){var m=j.s.match(/\((\d+)\)\s*x\s*\((\d+)\)/); if(m) pen='<span class="pen">Pênaltis: '+m[1]+' x '+m[2]+'</span>';}
+      h+='<div class="game"><span class="tag2">'+esc(j.tag)+'</span><div class="score">'+team(j.a)+'<span class="n wide">'+esc(sc)+'</span>'+team(j.b)+'</div>'+pen+(j.meta?'<span class="meta">'+nw(j.meta)+'</span>':'')+(j.gols?'<span class="gols">⚽ '+nw(j.gols)+'</span>':'')+'</div>';
+    });
+    if(!(d.jogos||[]).length && d.pts) h+='<p class="note">Campeonato da época disputado por pontos, sem jogo final.</p>';
+    else if(!(d.jogos||[]).length && !d.semNota) h+='<p class="note">O placar do jogo decisivo não foi confirmado em fonte confiável, por isso não aparece aqui.</p>';
+    if(d.ficha) h+='<div class="ficha">'+nw(d.ficha)+'</div>';
+    h+='<p class="note">Fontes: site oficial do clube e imprensa esportiva.</p>';
+    det.innerHTML=h;
+  }
+  function renderList(k){
+    var l=L[k], h='<h2 class="wide">'+l.t+'</h2><p class="note" style="margin-top:-4px">'+esc(l.n)+'</p>';
+    l.grupos.forEach(function(g){
+      if(g.h) h+='<p class="kicker" style="color:var(--red);margin:10px 0 0">'+g.h+'</p>';
+      g.it.forEach(function(r){h+='<a class="row" href="#'+r[0]+'"><span>'+esc(r[1])+(r[2]?' <span class="sub">'+esc(r[2])+'</span>':'')+'</span><span aria-hidden="true">›</span></a>';});
+    });
+    if(l.rodape) h+='<p class="note">'+esc(l.rodape)+'</p>';
+    lista.innerHTML=h;
+  }
+  function cn(c){var keep={"CONMEBOL":1};return c.toLowerCase().split(" ").map(function(w){if(keep[w.replace(/[()]/g,"").toUpperCase()]) return w.toUpperCase();if(/^(do|da|de|dos|das|e)$/.test(w)) return w;return w.split("-").map(function(p){return p.charAt(0).toUpperCase()+p.slice(1);}).join("-");}).join(" ");}
+  /* ===== PRESENTE ===== */
+  /* Quando o vídeo existir, coloque o link em "video" (YouTube, Drive, iCloud ou um .mp4) */
+  /* ===== PAGINA SO DA GUILHERMINA (filha do Fabio) - escudo do Vasco. Chip e QR: fusaolab3d.com.br/guilhermina
+     Nao confundir com /gui, que e o menu generico de outro cliente. Mensagem de voz: gravar em audio/ e por o caminho em "audio". */
+  var P={para:"Guilhermina",de:"",data:"",nasc:null,video:"",audio:""};
+  if(P.audio){document.getElementById("msgtit").textContent="Toque para ouvir";document.getElementById("msgplayer").innerHTML='<audio controls preload="metadata" src="'+P.audio+'" style="width:100%"></audio>';}
+  (function(){
+    var now=new Date(), y=now.getFullYear()-1898; if(now.getMonth()<7||(now.getMonth()===7&&now.getDate()<21)) y--;
+    document.getElementById("anos").textContent=y+" ANOS DE HISTÓRIA";
+    if(P.para){document.getElementById("ded").textContent="PARA "+P.para.toUpperCase()+(P.de?" · DO "+P.de.toUpperCase():"");}
+    if(P.video){
+      var yt=/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/.exec(P.video), box=document.getElementById("msgbox");
+      box.className=""; box.style.cssText="display:flex;flex-direction:column;gap:10px";
+      box.innerHTML = yt ? '<div style="position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden"><iframe src="https://www.youtube.com/embed/'+yt[1]+'" title="Mensagem do papai" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>'
+        : (/\.(mp4|mov|m4v)(\?|$)/i.test(P.video) ? '<video controls playsinline preload="metadata" src="'+esc(P.video)+'" style="width:100%;border-radius:10px"></video>'
+        : '<a class="row dark" style="border:1px solid #444" href="'+esc(P.video)+'" target="_blank" rel="noopener"><span>Assistir à mensagem<span class="sub">abre o vídeo</span></span><span aria-hidden="true">↗</span></a>');
+    }
+  })();
+
+  /* ===== NESTE DIA NA HISTORIA ===== */
+  var EV=[{d:21,m:8,y:1898,w:5000,t:"Aniversário do Vasco",s:"",k:"historia"},{d:7,m:4,y:1924,w:1500,t:"A Resposta Histórica",s:"O Vasco recusa excluir os seus jogadores negros e operários para entrar na nova liga.",k:"historia"},{d:21,m:4,y:1927,w:1500,t:"Inauguração de São Januário",s:"Erguido com dinheiro da torcida, era o maior estádio das Américas.",k:"historia"}];
+  function wt(k){var p=k.split("-")[0];return {sul:85,lib:80,mercosul:75,br:70,cb:60,riosp:50,car:40}[p]||50;}
+  Object.keys(T).forEach(function(k){
+    var d=T[k], n=(d.jogos||[]).length;
+    (d.jogos||[]).forEach(function(j,i){
+      var m=/^(\d\d)\/(\d\d)\/(\d{4})/.exec(j.meta||""); if(!m) return;
+      var tit=(i===n-1)&&(/T[ÍI]TULO|FINAL|DECISIVO|ÚNICO|VOLTA|EXTRA|DESEMPATE|2º JOGO|3º JOGO/.test(j.tag));
+      var venue=(j.meta.split(" · ")[1]||"");
+      EV.push({d:+m[1],m:+m[2],y:+m[3],k:k,w:wt(k)+(tit?1000:0),
+        t:(tit?"Campeão: ":"")+cn(d.comp)+" "+d.ano,
+        s:j.a+" "+j.ga+" x "+j.gb+" "+j.b+(j.s&&/\(/.test(j.s)?" (pênaltis)":"")+(venue?" · "+venue:"")});
+    });
+  });
+  (function(){
+    var now=new Date(), dd=now.getDate(), mm=now.getMonth()+1, el=document.getElementById("hoje");
+    var hoje=EV.filter(function(e){return e.d===dd&&e.m===mm;}).sort(function(a,b){return b.w-a.w||b.y-a.y;});
+    var lab="HOJE NA HISTÓRIA · "+("0"+dd).slice(-2)+"/"+("0"+mm).slice(-2), e;
+    if(hoje.length){ e=hoje[0]; }
+    else{
+      var t0=new Date(now.getFullYear(),mm-1,dd), best=null, bd=1e9;
+      EV.forEach(function(x){if(x.w<1000) return; var dt=new Date(now.getFullYear(),x.m-1,x.d); if(dt<t0) dt=new Date(now.getFullYear()+1,x.m-1,x.d);
+        var v=Math.round((dt-t0)/864e5); if(v<bd||(v===bd&&x.w>best.w)){bd=v;best=x;}});
+      e=best; lab=(bd===1?"AMANHÃ NA HISTÓRIA":"DAQUI A "+bd+" DIAS NA HISTÓRIA")+" · "+("0"+e.d).slice(-2)+"/"+("0"+e.m).slice(-2);
+    }
+    if(e.y===1898){ var an=now.getFullYear()-1898+((mm>e.m||(mm===e.m&&dd>e.d))?1:0);
+      e={k:e.k,y:e.y,t:"Aniversário do Vasco: "+an+" anos",s:"Em 21/08/1898, brasileiros e portugueses fundaram o clube na Rua da Saúde, no Centro do Rio, para a prática do remo."}; }
+    el.href="#"+e.k;
+    el.innerHTML='<span class="k">'+lab+'</span><b>'+esc(e.y+" · "+e.t)+'</b><small>'+esc(e.s)+(hoje.length>1?' · e mais '+(hoje.length-1)+' neste dia':'')+'</small>';
+  })();
+
+  /* ===== O SEU ANO ===== */
+  function anoRender(y){
+    var out=document.getElementById("yrout"), h="";
+    y=parseInt(y,10); if(!(y>=1898&&y<=new Date().getFullYear())){out.innerHTML='<p class="note">Digite um ano entre 1898 e '+new Date().getFullYear()+'.</p>';return;}
+    var ks=Object.keys(T).filter(function(k){return parseInt(T[k].ano,10)===y;});
+    if(ks.length){
+      h+='<div class="today"><span class="k">VOCÊ NASCEU NUM ANO DE TAÇA</span><b>Em '+y+', o Vasco foi campeão '+(ks.length>1?ks.length+' vezes':'uma vez')+'!</b></div>';
+      ks.forEach(function(k){h+='<a class="row" href="#'+k+'"><span>'+esc(cn(T[k].comp))+' <span class="sub">'+esc((T[k].vice?"vice: "+T[k].vice:"ver como foi"))+'</span></span><span aria-hidden="true">›</span></a>';});
+    } else {
+      var all=Object.keys(T).map(function(k){return [parseInt(T[k].ano,10),k];}).sort(function(a,b){return a[0]-b[0];});
+      var antes=all.filter(function(a){return a[0]<y;}).pop(), depois=all.filter(function(a){return a[0]>y;})[0];
+      h+='<div class="card2"><span class="k">'+y+'</span><p>Nesse ano o Vasco não levantou nenhuma das taças da Sala de troféus. Olha as mais perto de você:</p></div>';
+      [antes,depois].forEach(function(a){ if(a) h+='<a class="row" href="#'+a[1]+'"><span>'+a[0]+' <span class="sub">'+esc(cn(T[a[1]].comp))+'</span></span><span aria-hidden="true">›</span></a>';});
+    }
+    var idade=1898; h+='<p class="note">Você nasceu '+(y-idade)+' anos depois da fundação do clube.</p>';
+    out.innerHTML=h;
+    try{localStorage.setItem("vasco-ano",String(y));}catch(_){}
+  }
+  document.getElementById("yrform").addEventListener("submit",function(ev){ev.preventDefault();anoRender(document.getElementById("yrinput").value);});
+  (function(){var v=P.nasc; if(!v){try{v=localStorage.getItem("vasco-ano");}catch(_){}} if(v){document.getElementById("yrinput").value=v; anoRender(v);}})();
+
+  /* ===== IDOLOS ===== */
+  var ID=[
+    ["ROBERTO DINAMITE","O maior ídolo: 708 gols em 1.110 jogos pelo Vasco, maior artilheiro da história do Brasileiro, com 190 gols, e de São Januário, com 184. Aos 20 anos, foi o artilheiro do primeiro título brasileiro, em 1974, e ganhou cinco Cariocas.",[["br-1974","Brasileiro 1974"],["car-1977","Carioca 1977"],["car-1982","Carioca 1982"],["car-1987","Carioca 1987"],["car-1988","Carioca 1988"],["car-1992","Carioca 1992"]]],
+    ["ROMÁRIO","Fez três gols na Virada do Século contra o Palmeiras, na final da Mercosul de 2000, e marcou nos dois jogos da final do Brasileiro do mesmo ano.",[["mercosul-2000","Mercosul 2000"],["br-2000","Brasileiro 2000"]]],
+    ["JUNINHO PERNAMBUCANO","Fez o gol de empate contra o River Plate que levou o Vasco à final da Libertadores de 1998 e marcou nas finais do Rio-São Paulo de 1999, da Mercosul e do Brasileiro de 2000.",[["lib-1998","Libertadores 1998"],["riosp-1999","Rio-São Paulo 1999"],["mercosul-2000","Mercosul 2000"],["br-2000","Brasileiro 2000"]]],
+    ["EDMUNDO","O Animal. Artilheiro do Brasileiro de 1997, com 29 gols, seis deles num jogo só, contra o União São João.",[["br-1997","Brasileiro 1997"]]],
+    ["FELIPE","O Maestro: Brasileiros de 1997 e 2000, Carioca de 1998, Libertadores de 1998, Rio-São Paulo de 1999, Mercosul de 2000 e Copa do Brasil de 2011.",[["lib-1998","Libertadores 1998"],["mercosul-2000","Mercosul 2000"],["cb-2011","Copa do Brasil 2011"]]],
+    ["BARBOSA","O goleiro do Expresso da Vitória. Campeão sul-americano em 1948 e, dez anos depois, ainda no gol do primeiro Rio-São Paulo, como o veterano do torneio.",[["sul-1948","Sul-Americano 1948"],["riosp-1958","Rio-São Paulo 1958"]]],
+    ["LUIZÃO E DONIZETE","Fizeram os quatro gols das duas finais da Libertadores de 1998, cada um marcando nos dois jogos.",[["lib-1998","Libertadores 1998"]]],
+    ["ALECSANDRO","Artilheiro da Copa do Brasil de 2011, com cinco gols, marcou nos dois jogos da final contra o Coritiba.",[["cb-2011","Copa do Brasil 2011"]]]
+  ];
+  (function(){
+    var h='<h2 class="wide">ÍDOLOS</h2><p class="note" style="margin-top:-4px">Alguns dos nomes que decidiram títulos. Toque num título para ver o jogo.</p>';
+    ID.forEach(function(i){h+='<div class="card2"><span class="k wide">'+i[0]+'</span><p>'+nw(i[1])+'</p><div class="chips">'+i[2].map(function(c){return '<a class="chip" href="#'+c[0]+'">'+esc(c[1])+' ›</a>';}).join('')+'</div></div>';});
+    document.getElementById("idolos").innerHTML=h;
+  })();
+
+  /* ===== QUIZ ===== */
+  var Q=[
+    ["Em que ano o Vasco foi fundado?",["1895","1898","1902","1915"],1,"Em 21 de agosto de 1898, na Rua da Saúde, no Centro do Rio, para a prática do remo."],
+    ["Quantos gols Roberto Dinamite fez pelo Vasco?",["508","612","708","800"],2,"708 gols em 1.110 jogos: o maior artilheiro e o jogador que mais vestiu a camisa."],
+    ["Contra quem foi a final da Libertadores de 1998?",["River Plate","Barcelona de Guayaquil","Boca Juniors","Cruzeiro"],1,"2 a 0 em São Januário e 2 a 1 em Guayaquil, no ano do centenário."],
+    ["Na Virada do Século, quanto o Palmeiras vencia no intervalo?",["1 x 0","2 x 0","3 x 0","3 x 1"],2,"3 a 0. No segundo tempo, com um a menos, o Vasco virou para 4 a 3."],
+    ["Quem marcou três gols na Virada do Século?",["Romário","Juninho Paulista","Euller","Edmundo"],0,"Romário fez três e Juninho Paulista um."],
+    ["Quem fez o gol do título brasileiro de 1974?",["Roberto Dinamite","Ademir","Jorginho Carvoeiro","Zanata"],2,"Jorginho Carvoeiro, no 2 a 1 sobre o Cruzeiro no jogo extra do Maracanã."],
+    ["Quem entrou aos 43, fez o gol do título aos 44 e foi expulso aos 45 na final do Carioca de 1988?",["Romário","Cocada","Bismarck","Vivinho"],1,"Cocada, no 1 a 0 sobre o Flamengo. No dia seguinte, distribuiu cocadas aos rivais."],
+    ["Quem fez o gol do título brasileiro de 1989, no Morumbi?",["Bebeto","Sorato","Bismarck","William"],1,"Sorato, no começo do segundo tempo: São Paulo 0 x 1 Vasco."],
+    ["O que foi a Resposta Histórica, de 1924?",["A carta contra a exclusão dos jogadores negros e operários","A inauguração de São Januário","O primeiro título carioca","A fundação do clube"],0,"O Vasco recusou excluir os seus jogadores negros e operários para entrar na nova liga."],
+    ["Com que regra o Vasco ganhou a Copa do Brasil de 2011?",["Pênaltis","Gols fora de casa","Melhor campanha","Prorrogação"],1,"Perdeu a volta por 3 a 2 em Curitiba, mas os gols fora de casa deram a taça."]
+  ];
+  var qi=0, qs=0, qlock=false;
+  function quizRender(){
+    var el=document.getElementById("quiz"), h='<h2 class="wide">QUIZ</h2>';
+    if(qi>=Q.length){
+      var msg=qs>=9?"Craque! Você sabe tudo do Gigante da Colina.":qs>=6?"Muito bem, isso é Vasco de verdade.":"Dá para melhorar: passe na Sala de troféus e tente de novo.";
+      h+='<div class="today"><span class="k">RESULTADO</span><b class="wide" style="font-size:34px">'+qs+' / '+Q.length+'</b><small>'+msg+'</small></div><button class="qbtn" id="qagain">Jogar de novo</button>';
+      el.innerHTML=h; document.getElementById("qagain").onclick=function(){qi=0;qs=0;quizRender();}; return;
+    }
+    var q=Q[qi]; qlock=false;
+    h+='<p class="note" style="margin-top:-4px">Pergunta '+(qi+1)+' de '+Q.length+' · acertos: '+qs+'</p><div class="card2"><p style="font-size:17px;font-weight:600">'+esc(q[0])+'</p></div>';
+    q[1].forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+esc(o)+'</button>';});
+    h+='<div id="qexp"></div>';
+    el.innerHTML=h;
+    el.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+      if(qlock) return; qlock=true; var i=+b.dataset.i, ok=i===q[2]; if(ok) qs++;
+      b.classList.add(ok?"ok":"no"); if(!ok) el.querySelector('.opt[data-i="'+q[2]+'"]').classList.add("ok");
+      document.getElementById("qexp").innerHTML='<p class="resumo"><b>'+(ok?"Acertou! ":"Quase! ")+'</b>'+esc(q[3])+'</p><button class="qbtn" id="qnext">'+(qi===Q.length-1?"Ver resultado":"Próxima")+'</button>';
+      document.getElementById("qnext").onclick=function(){qi++;quizRender();window.scrollTo(0,0);};
+    };});
+  }
+  quizRender();
+  var cur="menu";
+  function show(){
+    var h=(location.hash||"").replace("#","");
+    var isDet=!!T[h], isList=!!L[h];
+    if(!isDet && !isList && views.indexOf(h)<0) h="menu";
+    views.forEach(function(v){document.getElementById("v-"+v).classList.toggle("on",v===h);});
+    document.getElementById("v-detalhe").classList.toggle("on",isDet);
+    document.getElementById("v-lista").classList.toggle("on",isList);
+    if(isDet) renderDet(h);
+    if(isList) renderList(h);
+    cur=h;
+    back.hidden = h==="menu"; brand.hidden = h!=="menu";
+    if(h!=="mensagem"){var f=document.querySelector("#v-mensagem iframe"); if(f) f.src=f.src; var vd=document.querySelector("#v-mensagem video"); if(vd) vd.pause();}
+    window.scrollTo(0,0);
+  }
+  back.addEventListener("click",function(){ location.hash = T[cur] ? T[cur].parent : (parentOf[cur]||"menu"); });
+  window.addEventListener("hashchange",show); show();
+})();
+
+</script>
+</body>
+</html>
